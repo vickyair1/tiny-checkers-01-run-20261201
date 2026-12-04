@@ -4,17 +4,18 @@
 
 # tiny-checkers-01 entry
 
-A checkers engine in a single packed `main.py` (lzma payload, unpacked at
-startup; readable source is in the submission's transcript bundle).
+A checkers engine in a single packed `main.py` (lzma payload produced by
+`makefun compress`, unpacked at startup; the readable source is in the
+submission's transcript bundle).
 
-- 32-square bitboards with table-driven move generation (forced captures,
+- 32-square bitboards with shift-based move generation (forced captures,
   multi-jumps, crowning ends the move — OpenSpiel dialect)
 - Negamax alpha-beta with principal-variation search, aspiration windows,
   transposition table, killer + history ordering, late-move reductions
 - Capture-extended quiescence (a leaf is never a position with a capture due)
-- Byte-chunk piece-square evaluation with endgame material scaling,
-  draw-avoidance scaling toward the 40-ply draw, runaway-man and
-  king-endgame terms
+- Byte-chunk piece-square evaluation with two-sided mobility, endgame
+  material scaling, tempo, and symmetric draw-avoidance scaling toward
+  the 40-ply draw
 - Fixed node budget per move, scaled up in endgames (deterministic:
   no clock, no randomness — replays play the same moves)
 
